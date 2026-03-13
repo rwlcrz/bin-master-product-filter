@@ -1,0 +1,744 @@
+<div id="skip-hire-widget">
+ </div>
+ <style>
+  #skip-hire-widget{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:#102033;
+    font-size:15px;
+  }
+  .shw-wrap{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:18px 16px 28px;
+  }
+  .shw-filterbar{
+    background:#fff;
+    border-radius:28px;
+    box-shadow:0 14px 40px rgba(16,24,40,.12);
+    padding:18px 18px 16px;
+    margin-bottom:46px;
+  }
+  .shw-filterrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .shw-filterrow::-webkit-scrollbar{
+    display:none;
+  }
+  .shw-filter-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#667085;
+    margin-right:2px;
+    flex:0 0 auto;
+  }
+  .shw-chip-group{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:10px;
+    flex:0 0 auto;
+  }
+  .shw-chip{
+    appearance:none;
+    border:1px solid #d7dde5;
+    background:#f8fafc;
+    color:#344054;
+    border-radius:999px;
+    height:34px;
+    padding:0 16px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s ease;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .shw-chip:hover{
+    border-color:#0b8f6a;
+    color:#0b8f6a;
+    background:#fff;
+  }
+  .shw-chip.is-active{
+    background:#08a16f;
+    color:#fff;
+    border-color:#08a16f;
+  }
+  .shw-select{
+    min-width:190px;
+    height:34px;
+    border-radius:16px;
+    border:1px solid #d7dde5;
+    background:#fff;
+    color:#344054;
+    padding:0 14px;
+    font-size:14px;
+    outline:none;
+    box-shadow:0 2px 8px rgba(16,24,40,.04);
+    flex:0 0 auto;
+  }
+  .shw-clear{
+    border:0;
+    background:transparent;
+    color:#f97316;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    cursor:pointer;
+    padding:0 4px;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .shw-clear:hover{
+    text-decoration:underline;
+  }
+  .shw-view-btn{
+    border:0;
+    background:#0f172a;
+    color:#fff;
+    height:36px;
+    padding:0 18px;
+    border-radius:18px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s ease;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .shw-view-btn:hover{
+    opacity:.92;
+  }
+  .shw-meta{
+    margin-top:12px;
+    font-size:14px;
+    color:#667085;
+  }
+  .shw-head{
+    text-align:center;
+    margin-bottom:34px;
+  }
+  .shw-kicker{
+    font-size:15px;
+    font-weight:700;
+    color:#08a16f;
+    margin-bottom:8px;
+  }
+  .shw-title{
+    font-size:32px;
+    line-height:1.1;
+    font-weight:800;
+    margin:0 0 12px;
+    color:#0f172a;
+  }
+  .shw-subtitle{
+    max-width:760px;
+    margin:0 auto;
+    font-size:15px;
+    line-height:1.6;
+    color:#475467;
+  }
+  .shw-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+  }
+  .shw-card{
+    background:#fff;
+    border:1px solid #dbe4ee;
+    border-radius:24px;
+    box-shadow:0 6px 18px rgba(16,24,40,.06);
+    padding:22px 22px 24px;
+    display:flex;
+    flex-direction:column;
+    min-height:100%;
+  }
+  .shw-card-top{
+    display:grid;
+    grid-template-columns:1fr 128px;
+    gap:18px;
+    align-items:start;
+  }
+  .shw-name{
+    font-size:18px !important;
+    line-height:1.2;
+    font-weight:700;
+    color:#0f172a;
+    margin:0 0 2px;
+  }
+  .shw-price{
+    font-size:15px;
+    font-weight:400;
+    color:#344054;
+    margin-bottom:6px;
+  }
+  .shw-mini{
+    font-size:12px;
+    line-height:1.45;
+    color:#45556c;
+  }
+  .shw-imagebox{
+    border:1px solid #dbe4ee;
+    border-radius:18px;
+    background:#fff;
+    min-height:128px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px;
+  }
+  .shw-image{
+    max-width:100%;
+    max-height:108px;
+    object-fit:contain;
+    display:block;
+  }
+  .shw-spacer{
+    height:18px;
+  }
+  .shw-specs{
+    font-size:12px;
+    line-height:1.6;
+    color:#45556c;
+    margin-top:auto;
+  }
+  .shw-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:18px;
+  }
+  .shw-btn{
+    height:44px;
+    border-radius:999px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    transition:.2s ease;
+    border:none;
+    cursor:pointer;
+  }
+  .shw-btn--ghost{
+    background:#eef2f6;
+    color:#0f172a;
+  }
+  .shw-btn--ghost:hover{
+    background:#e5ebf1;
+  }
+  .shw-btn--dark{
+    background:#0f172a;
+    color:#fff;
+  }
+  .shw-btn--dark:hover{
+    opacity:.92;
+  }
+  .shw-empty{
+    background:#fff;
+    border:1px dashed #cbd5e1;
+    border-radius:20px;
+    padding:28px;
+    text-align:center;
+    color:#475467;
+    font-size:15px;
+  }
+  .shw-hidden{
+    display:none !important;
+  }
+  .shw-modal{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+  }
+  .shw-modal-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(15,23,42,.45);
+  }
+  .shw-modal-dialog{
+    position:relative;
+    width:min(1000px, calc(100vw - 32px));
+    max-height:calc(100vh - 32px);
+    overflow:auto;
+    margin:16px auto;
+    background:#fff;
+    border-radius:28px;
+    box-shadow:0 20px 60px rgba(16,24,40,.25);
+    padding:28px 28px 24px;
+  }
+  .shw-modal-close{
+    position:absolute;
+    top:16px;
+    right:18px;
+    border:0;
+    background:transparent;
+    font-size:32px;
+    line-height:1;
+    color:#94a3b8;
+    cursor:pointer;
+  }
+  .shw-modal-head{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .shw-modal-title{
+    margin:0 0 8px;
+    font-size:24px;
+    font-weight:800;
+    color:#0f172a;
+  }
+  .shw-modal-sub{
+    font-size:15px;
+    font-weight:600;
+    color:#344054;
+    margin-bottom:8px;
+  }
+  .shw-modal-dimensions{
+    font-size:15px;
+    font-weight:700;
+    color:#08a16f;
+  }
+  .shw-modal-icons{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:12px;
+    font-size:15px;
+    color:#475467;
+  }
+  .shw-modal-body{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:28px;
+    align-items:center;
+  }
+  .shw-modal-image-wrap{
+    text-align:center;
+  }
+  .shw-modal-image{
+    max-width:100%;
+    max-height:360px;
+    object-fit:contain;
+  }
+  .shw-modal-copy{
+    font-size:15px;
+    line-height:1.65;
+    color:#344054;
+  }
+  .shw-modal-section{
+    margin-bottom:18px;
+  }
+  .shw-modal-reminder{
+    font-size:15px;
+    font-weight:700;
+    color:#1f2937;
+  }
+  .shw-modal-actions{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    margin-top:26px;
+    flex-wrap:wrap;
+  }
+  #shwModalHireLimit:empty,
+  #shwModalDimensions:empty,
+  #shwModalTrailerLoads:empty,
+  #shwModalWheelieBins:empty,
+  #shwModalReminder:empty{
+    display:none;
+  }
+  @media (max-width: 1100px){
+    .shw-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+  }
+  @media (max-width: 767px){
+    .shw-wrap{
+      padding:14px 10px 22px;
+    }
+    .shw-grid{
+      grid-template-columns:1fr;
+    }
+    .shw-card-top{
+      grid-template-columns:1fr;
+    }
+    .shw-title{
+      font-size:28px;
+    }
+    .shw-modal-dialog{
+      padding:22px 18px 20px;
+    }
+    .shw-modal-body{
+      grid-template-columns:1fr;
+    }
+    .shw-modal-title{
+      font-size:22px;
+    }
+  }
+ </style>
+ <script>
+  (function () {
+  const SHEET_ID = "1eMQ98SPAKFgT4-XQo5WSei-l8IGyF2fmI1bos9_Uxk0";
+  const SHEET_NAME = "Sheet1";
+  const DATA_URL = `https://opensheet.elk.sh/${encodeURIComponent(SHEET_ID)}/${encodeURIComponent(SHEET_NAME)}`;
+  const root = document.getElementById("skip-hire-widget");
+  root.innerHTML = `
+    <div class="shw-wrap">
+      <div class="shw-filterbar">
+        <div class="shw-filterrow">
+          <div class="shw-filter-label">Type</div>
+          <div class="shw-chip-group" id="shwTypeChips">
+            <button type="button" class="shw-chip is-active" data-type="all">All</button>
+            <button type="button" class="shw-chip" data-type="skip bins">Skip bins</button>
+            <button type="button" class="shw-chip" data-type="skip bags">Skip bags</button>
+          </div>
+          <select id="shwUses" class="shw-select">
+            <option value="">Waste type</option>
+          </select>
+          <select id="shwSize" class="shw-select">
+            <option value="">Any size</option>
+          </select>
+          <button type="button" class="shw-clear" id="shwClear">Clear filters</button>
+          <button type="button" class="shw-view-btn" id="shwViewOptions">View options</button>
+        </div>
+        <div class="shw-meta" id="shwMeta">Loading options…</div>
+      </div>
+      <div class="shw-head" id="shwOptionsAnchor">
+        <div class="shw-kicker" id="shwKicker">Skip bins</div>
+        <h2 class="shw-title" id="shwTitle">Skip bin sizes</h2>
+        <p class="shw-subtitle">
+          Browse our available options. Use the filters above to narrow by type, waste type, and size.
+        </p>
+      </div>
+      <div class="shw-grid" id="shwGrid"></div>
+      <div class="shw-empty shw-hidden" id="shwEmpty">No results found. Try changing your filters.</div>
+      <div class="shw-modal shw-hidden" id="shwModal">
+        <div class="shw-modal-backdrop" id="shwModalBackdrop"></div>
+        <div class="shw-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shwModalTitle">
+          <button class="shw-modal-close" id="shwModalClose" aria-label="Close">×</button>
+          <div class="shw-modal-head">
+            <h3 class="shw-modal-title" id="shwModalTitle"></h3>
+            <div class="shw-modal-sub" id="shwModalHireLimit"></div>
+            <div class="shw-modal-dimensions" id="shwModalDimensions"></div>
+            <div class="shw-modal-icons">
+              <div id="shwModalTrailerLoads"></div>
+              <div id="shwModalWheelieBins"></div>
+            </div>
+          </div>
+          <div class="shw-modal-body">
+            <div class="shw-modal-image-wrap">
+              <img id="shwModalImage" class="shw-modal-image" src="" alt="">
+            </div>
+            <div class="shw-modal-copy">
+              <div class="shw-modal-section" id="shwModalTypicalUsesWrap">
+                <strong>Typical Uses:</strong>
+                <span id="shwModalTypicalUses"></span>
+              </div>
+              <div class="shw-modal-section" id="shwModalSafeWorkingLoadWrap">
+                <strong>Safe Working Load:</strong>
+                <span id="shwModalSafeWorkingLoad"></span>
+              </div>
+              <div class="shw-modal-reminder" id="shwModalReminder"></div>
+            </div>
+          </div>
+          <div class="shw-modal-actions">
+            <a id="shwModalHireBtn" class="shw-btn shw-btn--dark" href="#">Hire Now</a>
+            <a id="shwModalContactBtn" class="shw-btn shw-btn--ghost" href="/contact">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  const chipWrap = root.querySelector("#shwTypeChips");
+  const usesEl = root.querySelector("#shwUses");
+  const sizeEl = root.querySelector("#shwSize");
+  const clearEl = root.querySelector("#shwClear");
+  const viewBtn = root.querySelector("#shwViewOptions");
+  const metaEl = root.querySelector("#shwMeta");
+  const gridEl = root.querySelector("#shwGrid");
+  const emptyEl = root.querySelector("#shwEmpty");
+  const titleEl = root.querySelector("#shwTitle");
+  const kickerEl = root.querySelector("#shwKicker");
+  const anchorEl = root.querySelector("#shwOptionsAnchor");
+  const modalEl = root.querySelector("#shwModal");
+  const modalBackdropEl = root.querySelector("#shwModalBackdrop");
+  const modalCloseEl = root.querySelector("#shwModalClose");
+  const modalTitleEl = root.querySelector("#shwModalTitle");
+  const modalHireLimitEl = root.querySelector("#shwModalHireLimit");
+  const modalDimensionsEl = root.querySelector("#shwModalDimensions");
+  const modalTrailerLoadsEl = root.querySelector("#shwModalTrailerLoads");
+  const modalWheelieBinsEl = root.querySelector("#shwModalWheelieBins");
+  const modalImageEl = root.querySelector("#shwModalImage");
+  const modalTypicalUsesWrapEl = root.querySelector("#shwModalTypicalUsesWrap");
+  const modalTypicalUsesEl = root.querySelector("#shwModalTypicalUses");
+  const modalSafeWorkingLoadWrapEl = root.querySelector("#shwModalSafeWorkingLoadWrap");
+  const modalSafeWorkingLoadEl = root.querySelector("#shwModalSafeWorkingLoad");
+  const modalReminderEl = root.querySelector("#shwModalReminder");
+  const modalHireBtnEl = root.querySelector("#shwModalHireBtn");
+  let allItems = [];
+  let currentType = "all";
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (m) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m];
+    });
+  }
+  function clean(value) {
+    return String(value || "").trim();
+  }
+  function normalizeType(value) {
+    const v = clean(value).toLowerCase();
+    if (!v) return "";
+    if (v === "skip bin" || v === "skip bins") return "skip bins";
+    if (v === "skip bag" || v === "skip bags") return "skip bags";
+    return v;
+  }
+  function parseNumber(value) {
+    const n = parseFloat(String(value || "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) ? n : null;
+  }
+  function normalize(row, idx) {
+    const productName = clean(row["Product Name"]);
+    const type = normalizeType(row["Type"]);
+    const size = clean(row["Size"]);
+    const startingPrice = clean(row["Starting Price"]);
+    const wheelieBins = clean(row["Wheelie Bins"]);
+    const dimensions = clean(row["Dimensions"]);
+    const trailerLoads = clean(row["Trailer Loads"]);
+    const mainImage = clean(row["Main Image"]);
+    const hireLimit = clean(row["Hire Limit"]);
+    const typicalUses = clean(row["Typical Uses"]);
+    const safeWorkingLoad = clean(row["Safe Working Load"]);
+    const endLineReminder = clean(row["End Line Reminder"]);
+    const orderHireLink = clean(row["Order Hire Link"]);
+    return {
+      idx,
+      productName,
+      type,
+      size,
+      sizeNumber: parseNumber(size),
+      startingPrice,
+      startingPriceNumber: parseNumber(startingPrice),
+      wheelieBins,
+      dimensions,
+      trailerLoads,
+      mainImage,
+      hireLimit,
+      typicalUses,
+      safeWorkingLoad,
+      endLineReminder,
+      orderHireLink
+    };
+  }
+  function uniqueSorted(values, numeric) {
+    const arr = Array.from(new Set(values.map(clean).filter(Boolean)));
+    if (numeric) {
+      return arr.sort(function (a, b) {
+        const na = parseNumber(a);
+        const nb = parseNumber(b);
+        if (na === null && nb === null) return a.localeCompare(b);
+        if (na === null) return 1;
+        if (nb === null) return -1;
+        return na - nb;
+      });
+    }
+    return arr.sort(function (a, b) {
+      return a.localeCompare(b);
+    });
+  }
+  function populateFilters(items) {
+    const uses = uniqueSorted(items.map(function (i) { return i.typicalUses; }), false);
+    const sizes = uniqueSorted(items.map(function (i) { return i.size; }), true);
+    usesEl.innerHTML = `<option value="">Waste type</option>` +
+      uses.map(function (v) {
+        return `<option value="${esc(v)}">${esc(v)}</option>`;
+      }).join("");
+    sizeEl.innerHTML = `<option value="">Any size</option>` +
+      sizes.map(function (v) {
+        return `<option value="${esc(v)}">${esc(v)}</option>`;
+      }).join("");
+  }
+  function updateHeader(type) {
+    if (type === "skip bags") {
+      kickerEl.textContent = "Skip bags";
+      titleEl.textContent = "Skip bag sizes";
+      return;
+    }
+    kickerEl.textContent = "Skip bins";
+    titleEl.textContent = "Skip bin sizes";
+  }
+  function render(items) {
+    metaEl.textContent = `${items.length} available option${items.length === 1 ? "" : "s"}`;
+    if (!items.length) {
+      gridEl.innerHTML = "";
+      emptyEl.classList.remove("shw-hidden");
+      return;
+    }
+    emptyEl.classList.add("shw-hidden");
+    gridEl.innerHTML = items.map(function (item, index) {
+      const orderHref = item.orderHireLink || "#";
+      return `
+        <article class="shw-card">
+          <div class="shw-card-top">
+            <div>
+              <h3 class="shw-name">${esc(item.productName || "Untitled product")}</h3>
+              ${item.startingPrice ? `<div class="shw-price">From ${esc(item.startingPrice)}</div>` : ``}
+              ${item.wheelieBins ? `<div class="shw-mini">≈ ${esc(item.wheelieBins)}</div>` : ``}
+            </div>
+            <div class="shw-imagebox">
+              ${item.mainImage ? `<img class="shw-image" src="${esc(item.mainImage)}" alt="${esc(item.productName || "Product image")}" loading="lazy">` : ``}
+            </div>
+          </div>
+          <div class="shw-spacer"></div>
+          <div class="shw-specs">
+            ${item.dimensions ? `Dimensions: ${esc(item.dimensions)}` : ``}
+            ${item.dimensions && item.trailerLoads ? `<br>` : ``}
+            ${item.trailerLoads ? `≈ ${esc(item.trailerLoads)}` : ``}
+          </div>
+          <div class="shw-actions">
+            <button class="shw-btn shw-btn--ghost shw-details-btn" type="button" data-index="${index}">Details</button>
+            <a class="shw-btn shw-btn--dark" href="${esc(orderHref)}">Order now</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+  function openModal(item) {
+    modalTitleEl.textContent = item.productName || "";
+    modalHireLimitEl.textContent = item.hireLimit || "";
+    modalDimensionsEl.textContent = item.dimensions ? `Dimensions ${item.dimensions}` : "";
+    modalTrailerLoadsEl.textContent = item.trailerLoads ? `Trailer Loads: ${item.trailerLoads}` : "";
+    modalWheelieBinsEl.textContent = item.wheelieBins ? `Standard Bins: ${item.wheelieBins}` : "";
+    if (item.mainImage) {
+      modalImageEl.src = item.mainImage;
+      modalImageEl.alt = item.productName || "Product image";
+      modalImageEl.style.display = "";
+    } else {
+      modalImageEl.style.display = "none";
+    }
+    if (item.typicalUses) {
+      modalTypicalUsesWrapEl.style.display = "";
+      modalTypicalUsesEl.textContent = item.typicalUses;
+    } else {
+      modalTypicalUsesWrapEl.style.display = "none";
+    }
+    if (item.safeWorkingLoad) {
+      modalSafeWorkingLoadWrapEl.style.display = "";
+      modalSafeWorkingLoadEl.textContent = item.safeWorkingLoad;
+    } else {
+      modalSafeWorkingLoadWrapEl.style.display = "none";
+    }
+    modalReminderEl.textContent = item.endLineReminder || "";
+    modalHireBtnEl.href = item.orderHireLink || "#";
+    modalEl.classList.remove("shw-hidden");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    modalEl.classList.add("shw-hidden");
+    document.body.style.overflow = "";
+  }
+  function applyFilters() {
+    const wasteType = clean(usesEl.value).toLowerCase();
+    const size = clean(sizeEl.value);
+    let filtered = allItems.filter(function (item) {
+      const typeMatch = currentType === "all" || item.type === currentType;
+      const wasteMatch = !wasteType || item.typicalUses.toLowerCase() === wasteType;
+      const sizeMatch = !size || item.size === size;
+      return typeMatch && wasteMatch && sizeMatch;
+    });
+    filtered = filtered.sort(function (a, b) {
+      if (a.sizeNumber !== null && b.sizeNumber !== null && a.sizeNumber !== b.sizeNumber) {
+        return a.sizeNumber - b.sizeNumber;
+      }
+      return a.productName.localeCompare(b.productName);
+    });
+    updateHeader(currentType);
+    render(filtered);
+    gridEl.querySelectorAll(".shw-details-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const index = parseInt(btn.getAttribute("data-index"), 10);
+        const item = filtered[index];
+        if (item) openModal(item);
+      });
+    });
+  }
+  chipWrap.addEventListener("click", function (e) {
+    const chip = e.target.closest(".shw-chip");
+    if (!chip) return;
+    currentType = chip.getAttribute("data-type") || "all";
+    chipWrap.querySelectorAll(".shw-chip").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn === chip);
+    });
+    applyFilters();
+  });
+  usesEl.addEventListener("change", applyFilters);
+  sizeEl.addEventListener("change", applyFilters);
+  clearEl.addEventListener("click", function () {
+    currentType = "all";
+    usesEl.value = "";
+    sizeEl.value = "";
+    chipWrap.querySelectorAll(".shw-chip").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-type") === "all");
+    });
+    applyFilters();
+  });
+  viewBtn.addEventListener("click", function () {
+    anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  modalCloseEl.addEventListener("click", closeModal);
+  modalBackdropEl.addEventListener("click", closeModal);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modalEl.classList.contains("shw-hidden")) {
+      closeModal();
+    }
+  });
+  async function init() {
+    try {
+      metaEl.textContent = "Loading options…";
+      const res = await fetch(DATA_URL, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error("Could not load OpenSheet data.");
+      }
+      const rows = await res.json();
+      allItems = (rows || [])
+        .map(normalize)
+        .filter(function (item) {
+          return item.productName || item.mainImage;
+        });
+      populateFilters(allItems);
+      applyFilters();
+    } catch (err) {
+      console.error(err);
+      metaEl.textContent = "Error loading data.";
+      gridEl.innerHTML = "";
+      emptyEl.classList.remove("shw-hidden");
+      emptyEl.innerHTML = `
+        <strong>Couldn’t load your Google Sheet.</strong><br><br>
+        Check these:<br>
+        1. The sheet is public or published<br>
+        2. SHEET_ID is correct<br>
+        3. SHEET_NAME matches the tab exactly<br>
+        4. Headers match your sheet columns exactly
+      `;
+    }
+  }
+  init();
+})();
+ </script>
